@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<article>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author and page.author != "" %} · {{ page.author | escape }}{% endif %}
+  </p>
+  {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+  <div class="body">{{ content }}</div>
+  {% if page.sources and page.sources.size > 0 %}
+  <section class="sources">
+    <h2>Sources</h2>
+    <ul>
+      {% for s in page.sources %}<li><a href="{{ s.url | escape }}" rel="noopener noreferrer">{{ s.title | escape }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+  <p class="back"><a href="{{ '/' | relative_url }}">All articles</a></p>
+</article>

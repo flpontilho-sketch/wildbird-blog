@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<h1>{{ site.title | escape }}</h1>
+<p class="lead">{{ site.description | escape }}</p>
+{% assign items = site.articles | sort: "date" | reverse %}
+{% if items.size == 0 %}
+<p>The first articles are on their way.</p>
+{% else %}
+<ol class="list">
+  {% for a in items %}
+  <li>
+    <a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a>
+    <span class="meta"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%B %-d, %Y" }}</time></span>
+    {% if a.description %}<p>{{ a.description | escape }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endif %}

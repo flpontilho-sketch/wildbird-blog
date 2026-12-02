@@ -1,0 +1,40 @@
+# Clinic blog served by GitHub Pages. Banyan publishes approved posts to
+# _articles/ through its GitHub App; nothing else writes here.
+title: "WildBird Chiropractic & Wellness Blog"
+description: "Plain-language articles from WildBird Chiropractic & Wellness."
+url: "https://flpontilho-sketch.github.io"
+baseurl: "/wildbird-blog"
+lang: en-US
+clinic_site: "https://www.wildbirdchiro.com"
+clinic_name: "WildBird Chiropractic & Wellness"
+timezone: "Pacific/Honolulu"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+collections:
+  articles:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      type: articles
+    values:
+      layout: article
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  collections:
+    articles:
+      path: "/feed.xml"
+
+exclude:
+  - README.md
