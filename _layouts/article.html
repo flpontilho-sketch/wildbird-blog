@@ -7,6 +7,7 @@ layout: default
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author and page.author != "" %} · {{ page.author | escape }}{% endif %}
   </p>
   {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+  {% if page.image %}<img class="cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}" width="1536" height="1024">{% endif %}
   <div class="body">{{ content }}</div>
   {% if page.sources and page.sources.size > 0 %}
   <section class="sources">
