@@ -1,0 +1,22 @@
+/* Blog-only additions on top of wb.css (copy of the www.wildbirdchiro.com inner-page stylesheet). */
+.blog-phero .copy{grid-column:1/-1}
+.blog-phero + .blog-list{padding-top:0}
+.blog-lede{color:var(--muted);font-size:1.1em;margin:14px 0 0;max-width:46em}
+.prose .blog-lede{margin:0 0 28px}
+.blog-meta{margin-top:14px;color:var(--muted);font:600 13px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase}
+.blog-note{margin-top:36px;color:var(--muted);font-size:.9em}
+.blog-list{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding:0 var(--pad) clamp(56px,7vw,104px)}
+.bcards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--gap)}
+.bcard a{display:block;height:100%;background:var(--paper-2);color:inherit;text-decoration:none}
+.bcard .bimg{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--pale)}
+.bcard .bimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--ease-ui)}
+.bcard a:hover .bimg img{transform:scale(1.03)}
+.bcard .btxt{padding:22px 24px 28px}
+.bcard h2{font:600 clamp(20px,2vw,24px)/1.2 var(--display);letter-spacing:.02em;margin:8px 0 10px}
+.bcard p{color:var(--muted);font-size:16px}
+.bcard .more{display:inline-block;margin-top:14px;color:var(--sage-600);font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.prose img{max-width:100%;height:auto}
+.blog-empty{background:var(--paper-2);padding:clamp(28px,4vw,56px);max-width:760px}
+.blog-empty .label{color:var(--muted);margin-bottom:10px}
+.blog-empty h2{font:600 clamp(24px,3vw,34px)/1.15 var(--display);margin:0 0 14px}
+.blog-empty p{color:var(--ink)}

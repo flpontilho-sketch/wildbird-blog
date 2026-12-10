@@ -2,8 +2,8 @@
 # _articles/ through its GitHub App; nothing else writes here.
 title: "WildBird Chiropractic & Wellness Blog"
 description: "Plain-language articles from WildBird Chiropractic & Wellness."
-url: "https://flpontilho-sketch.github.io"
-baseurl: "/wildbird-blog"
+url: "https://www.wildbirdchiro.com"
+baseurl: "/blog"
 lang: en-US
 clinic_site: "https://www.wildbirdchiro.com"
 clinic_name: "WildBird Chiropractic & Wellness"
@@ -35,6 +35,8 @@ feed:
   collections:
     articles:
       path: "/feed.xml"
+    posts:
+      path: "/feed/posts.xml"
 
 exclude:
   - README.md

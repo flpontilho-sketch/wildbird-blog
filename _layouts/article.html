@@ -1,21 +1,23 @@
 ---
 layout: default
 ---
-<article>
-  <h1>{{ page.title | escape }}</h1>
-  <p class="meta">
-    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author and page.author != "" %} · {{ page.author | escape }}{% endif %}
-  </p>
-  {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
-  {% if page.image %}<img class="cover" src="{{ page.image | relative_url | escape }}" alt="{{ page.image_alt | escape }}" width="1536" height="1024">{% endif %}
-  <div class="body">{{ content }}</div>
-  {% if page.sources and page.sources.size > 0 %}
-  <section class="sources">
-    <h2>Sources</h2>
-    <ul>
-      {% for s in page.sources %}<li><a href="{{ s.url | escape }}" rel="noopener noreferrer">{{ s.title | escape }}</a></li>{% endfor %}
-    </ul>
-  </section>
-  {% endif %}
-  <p class="back"><a href="{{ '/' | relative_url }}">All articles</a></p>
-</article>
+<section class="phero" aria-labelledby="h1">
+  <div class="copy"><ol class="crumbs" aria-label="Breadcrumb"><li><a class="u" href="{{ site.clinic_site }}/">Home</a></li><li><a class="u" href="{{ '/' | relative_url }}">Blog</a></li><li aria-current="page">Article</li></ol>
+  <h1 id="h1">{{ page.title | escape }}</h1>
+  <p class="blog-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author and page.author != "" %} · {{ page.author | escape }}{% endif %}</p></div>
+  {% if page.image %}<figure class="pic"><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" width="1536" height="1024" fetchpriority="high" decoding="async" style="width:100%;height:100%;object-fit:cover"></figure>{% endif %}
+</section>
+<div class="pbody">
+  <div class="prose">
+    {% if page.description %}<p class="blog-lede">{{ page.description | escape }}</p>{% endif %}
+    {{ content }}
+    {% if page.sources and page.sources.size > 0 %}
+    <h3>Sources</h3>
+    <ul>{% for s in page.sources %}<li><a href="{{ s.url | escape }}" rel="noopener noreferrer">{{ s.title | escape }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    <p class="blog-note">General information, not medical advice. Talk with a licensed clinician about your own situation.</p>
+    <p class="cta-links"><a class="u" href="{{ '/' | relative_url }}">← All articles</a></p>
+  </div>
+  {% include visit.html %}
+</div>
+{% include cta.html %}
