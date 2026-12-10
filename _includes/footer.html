@@ -1,0 +1,39 @@
+<footer class="f">
+  <div class="fi">
+    <div class="fl"><a href="https://www.wildbirdchiro.com/" aria-label="WildBird Chiropractic &amp; Wellness, home"><img src="/wb-home/assets/logo-wildbird.svg" alt="WildBird Chiropractic &amp; Wellness" width="632" height="474" loading="lazy" decoding="async"></a></div>
+    <div><p class="label">Visit</p><p>354 Uluniu Street, Suite 100<br>Kailua, HI 96734</p><p style="margin-top:14px"><a class="u u-on" href="tel:+18082614040">(808) 261-4040</a></p></div>
+    <div><p class="fn">Chiropractic that adapts to you.</p><p>Kailua, Oʻahu.</p><p class="label" style="margin-top:18px">Follow</p><p><a class="u u-on" href="https://www.instagram.com/wildbirdchiropractic.kailua">Instagram</a> · <a class="u u-on" href="https://www.facebook.com/WildBirdChiro">Facebook</a> · <a class="u u-on" href="https://www.tiktok.com/@WildBird_Chiropractic">TikTok</a></p></div>
+    <p class="legal"><span>© WildBird Chiropractic &amp; Wellness</span><a class="u u-on" href="https://www.wildbirdchiro.com/privacy-policy">Privacy policy</a><a class="u u-on" href="https://www.wildbirdchiro.com/good-faith-estimate">Good faith estimate</a><a class="u u-on" href="https://www.wildbirdchiro.com/payment-options">Payment options</a></p>
+  </div>
+</footer>
+
+<div class="sticky-bg" aria-hidden="true"></div>
+<div class="sticky" role="region" aria-label="Quick actions">
+  <a href="tel:+18082614040">Call</a>
+  <a class="p" href="https://www.wildbirdchiro.com/offer">Request appointment</a>
+</div>
+
+{% if jekyll.environment == "production" %}<script async src="https://www.googletagmanager.com/gtag/js?id=G-QJN675TD35"></script>
+<script>
+if(location.protocol==='https:'){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-QJN675TD35')}
+</script>{% endif %}
+<script>
+(function(){
+var d=document,root=d.documentElement;
+/* barra mini do topo: aparece quando a faixa da logo sai da tela (igual à home) */
+var top=d.querySelector('header.top');
+if(top&&'IntersectionObserver' in window){new IntersectionObserver(function(es){root.classList.toggle('mini-on',!es[0].isIntersecting)}).observe(top)}
+/* menu mobile: botão Fechar e fechar ao tocar num link */
+d.querySelectorAll('.menu').forEach(function(m){
+  m.addEventListener('toggle',function(){root.classList.toggle('menu-open',m.open)});
+  m.querySelectorAll('.x,.panel a').forEach(function(x){x.addEventListener('click',function(){m.open=false})})});
+/* barra fixa mobile: aparece depois do título da página */
+var hero=d.querySelector('.phero');
+if(hero&&'IntersectionObserver' in window){new IntersectionObserver(function(es){root.classList.toggle('bar-on',!es[0].isIntersecting)}).observe(hero)}else{root.classList.add('bar-on')}
+/* esconde a barra enquanto o painel do chat está aberto */
+(function(){function hook(cw){new MutationObserver(function(){root.classList.toggle('chat-open',cw.getAttribute('data-active')==='true')}).observe(cw,{attributes:true,attributeFilter:['data-active']})}
+var cw=d.querySelector('chat-widget');if(cw)return hook(cw);
+var mo=new MutationObserver(function(){var c=d.querySelector('chat-widget');if(c){mo.disconnect();hook(c)}});mo.observe(d.body,{childList:true});})();
+})();
+</script>
+

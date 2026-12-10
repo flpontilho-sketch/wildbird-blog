@@ -4,6 +4,10 @@ title: Page not found
 permalink: /404.html
 sitemap: false
 ---
-<h1>Page not found</h1>
-<p>The page may have moved or been removed.</p>
-<p><a href="{{ '/' | relative_url }}">Browse the blog</a></p>
+<section class="phero blog-phero" aria-labelledby="h1">
+  <div class="copy"><ol class="crumbs" aria-label="Breadcrumb"><li><a class="u" href="{{ site.clinic_site }}/">Home</a></li><li aria-current="page">Page not found</li></ol>
+  <h1 id="h1">Page not found</h1>
+  <p class="blog-lede">The page may have moved or been removed.</p>
+  <p class="cta-links"><a class="btn" href="{{ '/' | relative_url }}"><span>Browse the blog</span></a></p></div>
+</section>
+{% include cta.html %}

@@ -1,19 +1,21 @@
 ---
 layout: default
 ---
-<h1>{{ site.title | escape }}</h1>
-<p class="lead">{{ site.description | escape }}</p>
 {% assign items = site.articles | sort: "date" | reverse %}
+<section class="phero blog-phero" aria-labelledby="h1">
+  <div class="copy"><ol class="crumbs" aria-label="Breadcrumb"><li><a class="u" href="{{ site.clinic_site }}/">Home</a></li><li aria-current="page">Blog</li></ol>
+  <h1 id="h1">Blog</h1>
+  <p class="blog-lede">{{ site.description | escape }}</p></div>
+</section>
+<div class="blog-list">
 {% if items.size == 0 %}
-<p>The first articles are on their way.</p>
+<div class="blog-empty"><p class="label">Coming soon</p><h2>Our first articles are on their way</h2><p>Plain-language writing from the WildBird team on movement, pain and everyday wellness. In the meantime, you can learn about <a class="u" href="{{ site.clinic_site }}/services/what-we-offer">what we offer</a> or <a class="u" href="{{ site.clinic_site }}/patients/what-to-expect">what to expect at your first visit</a>.</p></div>
 {% else %}
-<ol class="list">
-  {% for a in items %}
-  <li>
-    <a href="{{ a.url | relative_url }}">{{ a.title | escape }}</a>
-    <span class="meta"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%B %-d, %Y" }}</time></span>
-    {% if a.description %}<p>{{ a.description | escape }}</p>{% endif %}
-  </li>
-  {% endfor %}
-</ol>
+<ul class="bcards">
+{% for a in items %}
+<li class="bcard"><a href="{{ a.url | relative_url }}">{% if a.image %}<figure class="bimg"><img src="{{ a.image | relative_url }}" alt="{{ a.image_alt | escape }}" width="1536" height="1024" loading="lazy" decoding="async"></figure>{% endif %}<div class="btxt"><p class="label"><time datetime="{{ a.date | date_to_xmlschema }}">{{ a.date | date: "%B %-d, %Y" }}</time></p><h2>{{ a.title | escape }}</h2>{% if a.description %}<p>{{ a.description | truncatewords: 30 | escape }}</p>{% endif %}<span class="more u">Read article <i class="ar" aria-hidden="true"></i></span></div></a></li>
+{% endfor %}
+</ul>
 {% endif %}
+</div>
+{% include cta.html %}
